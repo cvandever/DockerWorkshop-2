@@ -1,0 +1,94 @@
+version: "3.9"
+
+secrets:
+  api_key:
+    file: ./secrets/api_key.txt
+  db_password:
+    file: ./secrets/db_password.txt
+
+configs:
+  logging_ini:
+    file: ./configs/logging.ini
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: analytics
+      POSTGRES_USER: pipeline
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    deploy:
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+      update_config:
+        order: stop-first
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pipeline"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pipeline:
+    image: project10-pipeline:latest
+    secrets:
+      - api_key
+      - db_password
+    configs:
+      - source: logging_ini
+        target: /app/logging.ini
+    environment:
+      API_KEY_FILE: /run/secrets/api_key
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      FETCH_INTERVAL: 180
+      DATABASE_HOST: db
+      DATABASE_NAME: analytics
+      DATABASE_USER: pipeline
+      LOGGING_CONFIG: /app/logging.ini
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 30s
+      update_config:
+        order: start-first
+        parallelism: 1
+        delay: 10s
+
+  dashboard:
+    image: project10-dashboard:latest
+    secrets:
+      - db_password
+    configs:
+      - source: logging_ini
+        target: /app/logging.ini
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      DATABASE_HOST: db
+      DATABASE_NAME: analytics
+      DATABASE_USER: pipeline
+      LOGGING_CONFIG: /app/logging.ini
+      DASHBOARD_LIMIT: 10
+    ports:
+      - target: 8080
+        published: 8080
+        mode: host
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+      update_config:
+        order: start-first
+        parallelism: 1
+        delay: 5s
+
+volumes:
+  pgdata:

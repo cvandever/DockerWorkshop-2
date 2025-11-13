@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "widget", "category": "hardware", "price": 9.99, "quantity": 12, "supplier": "TechCorp", "sku": "WDG-001"},
+  {"id": 2, "name": "gadget", "category": "electronics", "price": 14.5, "quantity": 7, "supplier": "ElectroSupply", "sku": "GDG-002"},
+  {"id": 3, "name": "doodad", "category": "accessories", "price": 4.25, "quantity": 30, "supplier": "PartsMart", "sku": "DOD-003"},
+  {"id": 4, "name": "gizmo", "category": "electronics", "price": 24.99, "quantity": 15, "supplier": "TechCorp", "sku": "GZM-004"},
+  {"id": 5, "name": "thingamajig", "category": "hardware", "price": 12.75, "quantity": 22, "supplier": "BuildSupply", "sku": "THG-005"},
+  {"id": 6, "name": "whatsit", "category": "accessories", "price": 6.50, "quantity": 45, "supplier": "PartsMart", "sku": "WTS-006"},
+  {"id": 7, "name": "doohickey", "category": "tools", "price": 18.00, "quantity": 8, "supplier": "ToolDepot", "sku": "DHK-007"},
+  {"id": 8, "name": "contraption", "category": "machinery", "price": 199.99, "quantity": 3, "supplier": "IndustrialPro", "sku": "CTR-008"},
+  {"id": 9, "name": "apparatus", "category": "laboratory", "price": 89.50, "quantity": 5, "supplier": "LabEquip", "sku": "APP-009"},
+  {"id": 10, "name": "mechanism", "category": "hardware", "price": 33.25, "quantity": 18, "supplier": "BuildSupply", "sku": "MCH-010"}
+]
